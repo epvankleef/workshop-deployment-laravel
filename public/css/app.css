@@ -1,0 +1,427 @@
+:root {
+  --kobalt: #2747c7;
+  --kobalt-diep: #1a2f8a;
+  --wit: #ffffff;
+  --mist: #eef1fb;
+  --inkt: #18214d;
+  --inkt-zacht: #5a6390;
+  --geel: #ffd23f;
+  --koraal: #ff6b6b;
+  --koraal-tekst: #c0353a;
+  --munt: #2fbf8a;
+
+  --rond: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Segoe UI', system-ui, sans-serif;
+  --tekst: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--kobalt);
+  color: var(--wit);
+  font: 1rem/1.5 var(--tekst);
+}
+
+.pagina {
+  flex: 1;
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Kop */
+.kop h1 {
+  margin: 0;
+  font-family: var(--rond);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1;
+}
+
+.kop p {
+  margin: 0.5rem 0 0;
+  max-width: 42ch;
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* Indeling: spel links, top 10 rechts */
+.indeling {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+@media (min-width: 56rem) {
+  .indeling {
+    grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr);
+    align-items: start;
+  }
+}
+
+/* Het spelvlak: een witte kaart op het blauw */
+.spel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border-radius: 1.75rem;
+  background: var(--wit);
+  color: var(--inkt);
+}
+
+.uitkomst {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  color: var(--inkt-zacht);
+}
+
+.uitkomst-groot {
+  font-family: var(--rond);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 12vw, 6rem);
+  line-height: 1;
+  color: var(--inkt);
+}
+
+.uitkomst-hoger .uitkomst-groot::after {
+  content: ' ▲';
+  color: var(--kobalt);
+}
+
+.uitkomst-lager .uitkomst-groot::after {
+  content: ' ▼';
+  color: var(--koraal);
+}
+
+.uitkomst-goed .uitkomst-groot {
+  color: var(--munt);
+}
+
+.uitkomst-goed span:last-child {
+  font-size: 1.25rem;
+  color: var(--inkt);
+}
+
+/* Formulieren */
+.formulier label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+
+.rij {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.invoer {
+  flex: 1 1 8rem;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: 3px solid var(--mist);
+  border-radius: 1rem;
+  background: var(--mist);
+  color: var(--inkt);
+  font: inherit;
+  font-size: 1.125rem; /* groter dan 16px: geen inzoomen op iPhone */
+}
+
+.invoer-getal {
+  flex: 0 1 9rem;
+  font-family: var(--rond);
+  font-weight: 800;
+  font-size: 2rem;
+  text-align: center;
+  appearance: textfield; /* geen pijltjes in het getalveld */
+}
+
+.invoer-getal::-webkit-inner-spin-button,
+.invoer-getal::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.knop {
+  padding: 0.75rem 1.5rem;
+  border: 3px solid var(--kobalt);
+  border-radius: 1rem;
+  background: var(--kobalt);
+  color: var(--wit);
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.knop:hover {
+  background: var(--kobalt-diep);
+  border-color: var(--kobalt-diep);
+}
+
+.knop-licht {
+  background: transparent;
+  color: var(--kobalt);
+}
+
+.knop-licht:hover {
+  background: var(--mist);
+  border-color: var(--kobalt);
+}
+
+.invoer:focus-visible,
+.knop:focus-visible {
+  outline: 3px solid var(--geel);
+  outline-offset: 2px;
+}
+
+.melding {
+  margin: 0;
+  color: var(--inkt-zacht);
+}
+
+.fout {
+  margin: 0.5rem 0 0;
+  color: var(--koraal-tekst);
+  font-weight: 600;
+}
+
+/* De getallenbalk: hoe smaller het gele stuk, hoe dichter je bij het getal bent */
+.bereik-baan {
+  position: relative;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: var(--mist);
+  overflow: hidden;
+}
+
+.bereik-deel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 0.5rem;
+  border-radius: 999px;
+  background: var(--geel);
+}
+
+.uitkomst-goed ~ .bereik .bereik-deel {
+  background: var(--munt);
+}
+
+.bereik-randen {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  color: var(--inkt-zacht);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bereik-tekst {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+}
+
+/* Eerdere pogingen */
+.pogingen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pogingen li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-family: var(--rond);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.pogingen span {
+  font-family: var(--tekst);
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+
+.poging-hoger {
+  background: rgb(39 71 199 / 0.12);
+  color: var(--kobalt-diep);
+}
+
+.poging-hoger span::before {
+  content: '▲ ';
+}
+
+.poging-lager {
+  background: rgb(255 107 107 / 0.18);
+  color: var(--koraal-tekst);
+}
+
+.poging-lager span::before {
+  content: '▼ ';
+}
+
+.poging-goed {
+  background: var(--munt);
+  color: var(--wit);
+}
+
+.hint {
+  margin: 0;
+  color: var(--inkt-zacht);
+  font-size: 0.9375rem;
+}
+
+/* Top 10 op het blauw */
+.top10 h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--rond);
+  font-weight: 800;
+  font-size: 1.75rem;
+}
+
+.top10 ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.top10 li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.18);
+  font-size: 1.125rem;
+}
+
+.top10 li:first-child .plek {
+  color: var(--geel);
+}
+
+.top10 li.ik {
+  border-radius: 0.75rem;
+  background: rgb(255 210 63 / 0.22);
+}
+
+.plek {
+  font-family: var(--rond);
+  font-weight: 800;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.naam {
+  overflow-wrap: anywhere;
+}
+
+.score {
+  font-family: var(--rond);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.score small {
+  font-family: var(--tekst);
+  font-weight: 400;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.top10 .melding {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.top10 .fout {
+  color: var(--geel);
+}
+
+/* Beamerpagina: alles groter */
+.beamer .kop h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+}
+
+.beamer .kop p {
+  max-width: none;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.beamer .top10 {
+  max-width: 48rem;
+  margin-top: 2rem;
+}
+
+.beamer .top10 h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.beamer .top10 li {
+  font-size: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+/* Statusbalk */
+.statusbalk {
+  background: var(--kobalt-diep);
+  font-size: 0.875rem;
+}
+
+.statusbalk-inhoud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1.5rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0.75rem clamp(1rem, 3vw, 2.5rem);
+  color: rgb(255 255 255 / 0.85);
+}
+
+.statusbalk b {
+  color: var(--wit);
+}
+
+.db i {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+}
+
+.db-ok i {
+  background: var(--munt);
+}
+
+.db-fout i {
+  background: var(--koraal);
+}
+
+.db-fout {
+  color: var(--wit);
+  font-weight: 600;
+}
+
+.verborgen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
